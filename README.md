@@ -1,8 +1,8 @@
-# 🍕 Fauget Pizza: Sales Performance Dashboard 2015
+# Fauget Pizza Sales Performance Analysis
 
 **End-to-end sales analysis of 48,620 pizza order lines (2015), using Excel (pivot tables, pivot charts, timeline), data validation checks and SQL Server to find when the shop sells most, which pizzas and sizes earn the most, and how steady revenue is through the year.**
 
-📊 [View Dashboard Screenshot](https://github.com/SahilBhowad/fauget-pizza-sales-dashboard/blob/main/images/dashboard.png) | 🗄️ [View SQL Queries](https://github.com/SahilBhowad/fauget-pizza-sales-dashboard/blob/main/sql/pizza_sales_analysis.sql) | 📥 [Download Excel File](https://github.com/SahilBhowad/fauget-pizza-sales-dashboard/tree/main/dashboard) | 🧾 48,620 Order Lines Analyzed
+📊 [View Dashboard](https://github.com/SahilBhowad/fauget-pizza-sales-dashboard/blob/main/images/dashboard.png) | 📥 [Download Excel File](https://github.com/SahilBhowad/fauget-pizza-sales-dashboard/tree/main/dashboard) | 🗄️ [View SQL Scripts](https://github.com/SahilBhowad/fauget-pizza-sales-dashboard/blob/main/sql/pizza_sales_analysis.sql) | 🧾 48,620 Order Lines Analyzed
 
 ---
 
@@ -22,7 +22,9 @@ Because the data has one row per pizza, counting rows would overcount orders (48
 
 ---
 
-## 💡 Key Results
+## 💡 The Story in One Minute
+
+Here is the short version before the detail.
 
 * Revenue was **$817,860** from **21,350 orders** and **49,574 pizzas**. The average order is **$38.31** with **2.32 pizzas**.
 * There are **two daily rush hours**: 12 PM ($111,878) and 6 PM ($89,297).
@@ -36,6 +38,8 @@ These are patterns in one year of sales, not proof of why they happen.
 ---
 
 ## 🛠️ Tools & Approach
+
+Here is how I got from the raw data to those results.
 
 | Stage | What I did |
 |---|---|
@@ -75,6 +79,8 @@ The sheet order tells the story: what happened (Dashboard), what it means (Insig
 
 ## 🔎 Findings
 
+Each finding below pairs the evidence with a recommendation.
+
 | # | Finding | Evidence | Recommendation |
 |---|---|---|---|
 | 1 | Two daily rush hours | 12 PM and 6 PM have the highest revenue of the day | Prepare dough and add staff before 12 PM and 6 PM |
@@ -83,13 +89,13 @@ The sheet order tells the story: what happened (Dashboard), what it means (Insig
 | 4 | Top vs bottom pizzas | Thai Chicken $43k vs Brie Carre $12k | Promote top sellers, review the bottom 5 |
 | 5 | Steady all year | Monthly revenue stays between $64k and $73k | Plan stock evenly through the year |
 
-The recommendations are ideas from the numbers, not tested actions.
+*The recommendations are ideas from the numbers, not tested actions.*
 
 ---
 
 ## 🗄️ SQL Highlight
 
-I loaded the original source file (no Excel edits) into SQL Server as `pizza_sales` and wrote 10 queries: row count and KPIs, revenue by month, weekday and hour, revenue share by size and category, Top 5 and Bottom 5 pizzas, and the same data quality checks as the Validation sheet. Because SQL did not use my Excel helper columns, it works as an independent check. Each query has a short insight line.
+The same numbers were rebuilt in SQL as an independent check. I loaded the original source file (no Excel edits) into SQL Server as `pizza_sales` and wrote 10 queries: row count and KPIs, revenue by month, weekday and hour, revenue share by size and category, Top 5 and Bottom 5 pizzas, and the same data quality checks as the Validation sheet. Because SQL did not use my Excel helper columns, it works as an independent check. Each query has a short insight line.
 
 **Orders vs rows:** SQL counts unique orders directly:
 
@@ -106,6 +112,8 @@ Full file: `sql/pizza_sales_analysis.sql`
 
 ## 📊 Dashboard Features
 
+The dashboard puts the findings in one place for the reader.
+
 * **KPI cards:** Total Revenue, Total Orders, Pizzas Sold, with average order value and pizzas per order underneath
 * **Charts:** monthly trend, hourly trend, revenue by category, revenue share by size, revenue by weekday, Top 5 pizzas, Bottom 5 pizzas
 * **Timeline:** pick a month and the whole dashboard updates
@@ -115,6 +123,8 @@ Tip: click a single month in the timeline to see how the KPIs and charts change,
 ---
 
 ## ⚠️ Limitations & Next Steps
+
+These findings should be read with the limits below in mind.
 
 **Limitations**
 
@@ -131,6 +141,8 @@ Tip: click a single month in the timeline to see how the KPIs and charts change,
 ---
 
 ## 🎓 What I Learned
+
+Looking back, these are the main lessons from the project.
 
 * How to build a dashboard where pivot tables, charts, KPI cards and the filter all stay connected.
 * Why rows are not the same as orders, and how to count unique orders in both Excel and SQL.
@@ -169,4 +181,4 @@ The dataset in `data/` belongs to its original publisher. The MIT License covers
 
 ---
 
-**Sahil Bhowad** | Aspiring Data Analyst | Mumbai | [LinkedIn](https://www.linkedin.com/in/sahil-bhowad-7a915934a/) | [GitHub](https://github.com/SahilBhowad)
+**Sahil Bhowad** | Data Analyst | Mumbai | [LinkedIn](https://www.linkedin.com/in/sahil-bhowad-7a915934a/) | [GitHub](https://github.com/SahilBhowad)
