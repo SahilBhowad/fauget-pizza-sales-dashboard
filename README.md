@@ -8,11 +8,13 @@
 
 ## 📌 The Business Problem
 
-Imagine you own Fauget Pizza. You have a full year of orders but no clear picture of them. The question:
+Imagine you are the data analyst at Fauget Pizza. The owner has a full year of orders but no clear picture of them. The question:
 
 > **When are we busiest, which pizzas and sizes make the money, and is the business steady through the year?**
 
 **Data:** 1 Jan 2015 to 31 Dec 2015. 48,620 rows (one row per pizza on an order) from 21,350 orders. 12 original columns: `pizza_id`, `order_id`, `pizza_name_id`, `quantity`, `order_date`, `order_time`, `unit_price`, `total_price`, `pizza_size`, `pizza_category`, `pizza_ingredients`, `pizza_name`. I added 3 helper columns in Excel: `order_day`, `order_month`, `new_order`.
+
+**Source:** published sample pizza sales dataset for 2015. Fauget Pizza is a business scenario I created to practise.
 
 Because the data has one row per pizza, counting rows would overcount orders (48,620 rows vs 21,350 orders). I handled this in both Excel and SQL (see SQL Highlight).
 
@@ -27,10 +29,10 @@ Because the data has one row per pizza, counting rows would overcount orders (48
 Here is the short version before the detail.
 
 * Revenue was **$817,860** from **21,350 orders** and **49,574 pizzas**. The average order is **$38.31** with **2.32 pizzas**.
-* There are **two daily rush hours**: 12 PM ($111,878) and 6 PM ($89,297).
-* **Friday is the strongest day** ($136,074). Sunday is the slowest ($99,204).
+* There are **two daily rush periods**, with peaks at 12 PM ($111,878) and 6 PM ($89,297). 1 PM ($106,066) and 5 to 7 PM are also busy.
+* **Friday is the strongest day** ($136,074). Sunday is the slowest ($99,203).
 * **Large pizzas bring 46% of revenue** ($375,319), far ahead of Medium (30%).
-* **The Thai Chicken Pizza is the top seller** (about $43k). The Brie Carre Pizza is the weakest (about $12k).
+* **The Thai Chicken Pizza earns the most** (about $43k). The Brie Carre Pizza earns the least (about $12k).
 * **Revenue is steady all year.** Every month sits between $64k and $73k.
 
 These are patterns in one year of sales, not proof of why they happen.
@@ -47,7 +49,7 @@ Here is how I got from the raw data to those results.
 | Analysis | 9 pivot tables: KPIs, monthly, daily and hourly trends, category, size, all 32 pizzas, Top 5 and Bottom 5 |
 | Validation | Validation sheet checking row count, blanks, unique pizza IDs, quantity and price. Every check passed |
 | Dashboard | KPI cards, 7 pivot charts and a month timeline, all linked to the pivot tables |
-| SQL layer | 10 queries on the original file as an independent check. Numbers match the dashboard |
+| SQL layer | 10 queries on the original file as an independent check: 9 recompute the dashboard numbers and 1 repeats the data checks. Numbers match the dashboard |
 
 <details>
 <summary><b>📋 Full workflow: what I did, step by step (click to expand)</b></summary>
@@ -83,10 +85,10 @@ Each finding below pairs the evidence with a recommendation.
 
 | # | Finding | Evidence | Recommendation |
 |---|---|---|---|
-| 1 | Two daily rush hours | 12 PM and 6 PM have the highest revenue of the day | Prepare dough and add staff before 12 PM and 6 PM |
-| 2 | Friday is the strongest day | Friday $136,074 vs Sunday $99,204 | Run offers on slower days like Sunday and Monday |
+| 1 | Two daily rush periods | Lunch peaks at 12 PM ($111,878) and dinner at 6 PM ($89,297). 1 PM ($106,066) and 5-7 PM are also high | Prepare dough and add staff before 12 PM and 6 PM |
+| 2 | Friday is the strongest day | Friday $136,074 vs Sunday $99,203 | Run offers on slower days like Sunday and Monday |
 | 3 | Large size leads | 46% of total revenue comes from Large | Push Large combos and upsell Medium to Large |
-| 4 | Top vs bottom pizzas | Thai Chicken $43k vs Brie Carre $12k | Promote top sellers, review the bottom 5 |
+| 4 | Top vs bottom pizzas | Thai Chicken $43k vs Brie Carre $12k | Promote top earners, review the bottom 5 |
 | 5 | Steady all year | Monthly revenue stays between $64k and $73k | Plan stock evenly through the year |
 
 *The recommendations are ideas from the numbers, not tested actions.*
@@ -129,7 +131,9 @@ These findings should be read with the limits below in mind.
 **Limitations**
 
 * It is **one year** of data from **one shop**, so patterns may not hold for other years or places.
-* The data has **revenue only**, with no cost or profit, so "best selling" means most revenue, not most profit.
+* This is a **published sample dataset**, not real data from a shop called Fauget Pizza.
+* The data has **revenue only**, with no cost or profit, so "earns the most" means most revenue, not most profit.
+* The data has no staff or stock information, so the staffing and offer ideas come only from when and what customers buy.
 * The findings show **patterns, not causes**.
 * The Insights sheet text is typed, so it describes the full year and does not change with the timeline.
 
